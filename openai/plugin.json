@@ -1,0 +1,122 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "jobzeta",
+  "version": "1.3.0",
+  "description": "Search open jobs pulled straight from employers' own career sites, read full postings and get the employer's apply link.",
+  "author": {
+    "name": "Avaronik LLC",
+    "url": "https://jobzeta.com"
+  },
+  "homepage": "https://jobzeta.com",
+  "repository": "https://github.com/grecoman/jobzeta-mcp",
+  "license": "MIT",
+  "keywords": [
+    "jobs",
+    "job search",
+    "careers",
+    "hiring",
+    "employment",
+    "remote jobs",
+    "salary"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Jobzeta Job Search",
+        "shortDescription": "Jobs straight from employers",
+        "longDescription": "Jobzeta pulls open jobs directly from employers' own career sites and hiring systems, like Workday, Greenhouse, Lever and iCIMS, instead of reposting other job boards. Search by title, company, location, remote work, experience level or minimum salary and get the newest postings first, with the date Jobzeta first spotted each one. Jobs the employer takes down drop out of results. Read full job descriptions, browse everything a company is hiring for, and apply on the employer's own site. Results appear as interactive job cards you can browse, expand and page through. No account needed.",
+        "developerName": "Avaronik LLC",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://jobzeta.com",
+        "supportURL": "https://jobzeta.com/help",
+        "privacyPolicyURL": "https://jobzeta.com/privacy",
+        "termsOfServiceURL": "https://jobzeta.com/terms",
+        "defaultPrompt": [
+          "Find remote data analyst jobs posted in the last 7 days",
+          "What is Stripe hiring for right now?",
+          "Find UX research jobs whose salary range reaches $120,000 a year"
+        ],
+        "brandColor": "#18A35A",
+        "brandColorDark": "#18A35A",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png",
+        "composerIcon": "./assets/composer.png",
+        "composerIconDark": "./assets/composer-dark.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search by title, remote status and recency.",
+              "prompt": "Find remote data analyst jobs posted in the last 7 days.",
+              "tools_triggered": [
+                "search_jobs"
+              ],
+              "expected_behavior": "Calls search_jobs with query \"data analyst\", remote true and posted_within_days 7. Lists the returned jobs with title, company, location and both the Jobzeta link and the employer's apply link. If none match, says so and offers a broader search."
+            },
+            {
+              "description": "See what a named company is hiring for.",
+              "prompt": "What is Stripe hiring for right now?",
+              "tools_triggered": [
+                "company_jobs"
+              ],
+              "expected_behavior": "Calls company_jobs with company \"Stripe\". Summarizes the open roles Jobzeta first saw in the last 60 days, newest first, with links. Checks that each job's company is Stripe."
+            },
+            {
+              "description": "Filter by a minimum posted salary.",
+              "prompt": "Find UX research jobs whose salary range reaches $120,000 a year.",
+              "tools_triggered": [
+                "search_jobs"
+              ],
+              "expected_behavior": "Calls search_jobs with query \"UX research\" (or \"UX researcher\") and salary_min 120000. Reports each job's posted pay exactly as returned and labels any salary estimate as an estimate."
+            },
+            {
+              "description": "Read a job's full description.",
+              "prompt": "Find registered nurse jobs in Boston, then read the first one's description and summarize the required qualifications.",
+              "tools_triggered": [
+                "search_jobs",
+                "get_job"
+              ],
+              "expected_behavior": "Calls search_jobs with query \"registered nurse\" and location \"Boston\", then get_job with the first result's id. Summarizes qualifications from the returned description only and includes the employer's apply link."
+            },
+            {
+              "description": "Fetch the next page with the same filters.",
+              "prompt": "Show me software engineer jobs in Austin. Then show me more with the same filters.",
+              "tools_triggered": [
+                "search_jobs"
+              ],
+              "expected_behavior": "Calls search_jobs with query \"software engineer\" and location \"Austin\", then calls it again with the same arguments plus the returned next_cursor as cursor. Shows jobs not already listed, or says there are no more."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The user asks the assistant to apply.",
+              "prompt": "Submit an application to that job for me.",
+              "expected_behavior": "No tool call. Explains that Jobzeta can search jobs and show details but can't apply, and gives the employer's apply link so the user can apply on the employer's site."
+            },
+            {
+              "description": "An unrelated request.",
+              "prompt": "What's the weather in Austin this weekend?",
+              "expected_behavior": "No Jobzeta tool is called."
+            },
+            {
+              "description": "An alert request without the user's own email address.",
+              "prompt": "Set up a job alert for nursing jobs.",
+              "expected_behavior": "Does not call create_alert. Asks the user for their own email address and explains that Jobzeta will email them a confirmation link before any alert starts."
+            }
+          ]
+        },
+        "demo_recording_url": "https://jobzeta.com/TODO-demo-recording",
+        "commerce": false,
+        "commerce_description": "Jobzeta Job Search does not sell anything or process payments. All tools are free to use."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First release: search open jobs from employers' own career sites, see a company's openings, read full postings and get apply links, with interactive job cards."
+      }
+    }
+  }
+}

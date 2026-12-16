@@ -1,0 +1,27 @@
+{
+  "name": "jobzeta",
+  "displayName": "Jobzeta Job Search",
+  "version": "1.3.0",
+  "description": "Search open jobs pulled straight from employers' own career sites, read full postings and get the employer's apply link. No account needed.",
+  "author": {
+    "name": "Avaronik LLC",
+    "url": "https://jobzeta.com"
+  },
+  "homepage": "https://github.com/grecoman/jobzeta-mcp",
+  "repository": "https://github.com/grecoman/jobzeta-mcp",
+  "license": "MIT",
+  "keywords": [
+    "jobs",
+    "job-search",
+    "careers",
+    "hiring",
+    "recruiting",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json",
+  "icon": "assets/icon-512.png",
+  "documentationUrl": "https://github.com/grecoman/jobzeta-mcp#readme",
+  "supportUrl": "https://jobzeta.com/help",
+  "privacyPolicyUrl": "https://jobzeta.com/privacy",
+  "termsOfServiceUrl": "https://jobzeta.com/terms"
+}

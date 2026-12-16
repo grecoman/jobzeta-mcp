@@ -1,0 +1,12 @@
+{
+  "name": "jobzeta",
+  "version": "1.3.0",
+  "description": "Search open jobs pulled straight from employers' own career sites, read full postings and get the employer's apply link.",
+  "mcpServers": {
+    "jobzeta": {
+      "httpUrl": "https://jobzeta.com/api/mcp",
+      "timeout": 30000
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

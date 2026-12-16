@@ -1,0 +1,16 @@
+name: jobzeta
+type: remote
+meta:
+  category: productivity
+  tags:
+    - jobs
+    - job-search
+    - careers
+    - remote
+about:
+  title: Jobzeta Job Search
+  description: Search open jobs pulled straight from employers' own career sites, read full postings and get the employer's apply link. No account needed.
+  icon: https://jobzeta.com/brand/icon-512.png
+remote:
+  transport_type: streamable-http
+  url: https://jobzeta.com/api/mcp

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "jobzeta": {
+      "type": "http",
+      "url": "https://jobzeta.com/api/mcp"
+    }
+  }
+}

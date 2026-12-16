@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.jobzeta/jobzeta",
+  "title": "Jobzeta Job Search",
+  "description": "Search open jobs from employers' own career sites, read postings and get apply links.",
+  "version": "1.3.0",
+  "websiteUrl": "https://jobzeta.com",
+  "repository": {
+    "url": "https://github.com/grecoman/jobzeta-mcp",
+    "source": "github"
+  },
+  "icons": [
+    { "src": "https://jobzeta.com/brand/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"], "theme": "light" },
+    { "src": "https://jobzeta.com/brand/icon-light-512.png", "mimeType": "image/png", "sizes": ["512x512"], "theme": "dark" },
+    { "src": "https://jobzeta.com/brand/jobzeta-icon.svg", "mimeType": "image/svg+xml", "sizes": ["any"], "theme": "light" }
+  ],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://jobzeta.com/api/mcp" }
+  ]
+}
