@@ -6,8 +6,7 @@ One file per directory, with every field's value ready to paste. A person submit
 
 1. **Deploy the server changes** from the `mcp/marketplace-submissions` branch of the app (output schemas, 2026-07-28 support, open HTTPS origins, `/.well-known` ownership files). `build.py --live` fails until they're live.
 2. **Make this repo public** at `github.com/grecoman/jobzeta-mcp`. Claude's plugin directory, Codex, Gemini, Cline, Glama, Cursor's directory and the awesome lists all need a public repo.
-3. **Resolve the widget upsell.** The job cards' main button is "Tailor & apply · Pro", and there is no direct Apply button. OpenAI rejects upsell or checkout links inside a plugin, and Claude reviewers may flag it. See [openai.md](openai.md#blocker-widget-upsell).
-4. **Record a demo video** (2–3 minutes, unlisted YouTube or Loom). It should show searching, a company's jobs, job details and Show more in ChatGPT and in Claude. Put its URL in `openai/plugin.json` as `demo_recording_url`.
+3. **Record a demo video** (2–3 minutes, unlisted YouTube or Loom). It should show searching, a company's jobs, job details and Show more in ChatGPT and in Claude. Put its URL in `openai/plugin.json` as `demo_recording_url`.
 
 ## Order and status
 

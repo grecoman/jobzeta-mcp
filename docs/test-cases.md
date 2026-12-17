@@ -148,5 +148,5 @@ Use the Jobzeta custom connector or [MCP Inspector](../README.md#check-the-serve
 
 ## 25. Preview a job and handle a fast response
 
-- In the preview, select a job title. Check that `get_job` opens an inline detail card with a plain-text excerpt. **Details** and **Apply** should report the Jobzeta and employer links respectively. **Back to jobs** restores the list.
+- In the preview, select a job title. Check that `get_job` opens an inline detail card with a plain-text excerpt. **Details** opens the same inline detail card, and **Apply** should report the tagged Jobzeta job link. No paid feature or Pro label appears. **Back to jobs** restores the list.
 - In a test host, send a `ui/notifications/tool-result` before any input. Send the input afterward and verify the cards remain. Repeat with the error from case 8 and check that the widget shows the error text and stops loading.

@@ -33,16 +33,16 @@ Tools, prompts and resources sync from the server. Check that each has a title a
 >
 > Read a full job description before deciding, see everything a company has posted in the last 60 days, and go straight to the employer's own application page. Similar postings across locations are grouped so a list isn't one role repeated. Pay is shown as posted, and estimates are labeled as estimates.
 >
-> Results appear as interactive job cards: open a job's details, page through more results, or open the posting. No Jobzeta account is needed.
+> Results appear as interactive job cards: preview a job's details, page through more results, or open the posting on Jobzeta, which links to the employer's application. No Jobzeta account is needed.
 
 **Screenshots (MCP Apps carousel, 3–5 PNGs ≥1000px, no prompt in the image):**
 
 | File | Paired prompt |
 | --- | --- |
 | `assets/carousel/results-light.png` | Find remote senior product manager jobs in the US. |
+| `assets/carousel/detail-light.png` | Show me the details of the first job. |
 | `assets/carousel/results-dark.png` | Find remote senior product manager jobs in the US. |
-| `assets/carousel/detail.png` | Show me the details of the first job. |
-| `assets/carousel/results-landed.png` | Show me more jobs with the same filters. |
+| `assets/carousel/detail-dark.png` | Show me the details of the first job. |
 
 ## 4. Use cases
 
@@ -72,7 +72,7 @@ No authentication (`none`).
 
 - **Whose API:** Jobzeta's own. The server queries Jobzeta's database of postings that Jobzeta collects from employers' public career sites and applicant tracking systems.
 - **Personal health data:** No.
-- **Sponsored content:** No. (If the "Tailor & apply · Pro" button stays in the cards, reconsider this answer; see the [README](README.md#before-any-submission).)
+- **Sponsored content:** No.
 - **Data collected:** tool name, argument names (not values), result count and duration per call. IP addresses are used briefly in memory for rate limits. Profile text sent to `match_jobs` is used only for that ranking and isn't stored. `create_alert` stores a keyed hash of the email address for 24 hours to prevent repeat sends. All of this is in the privacy policy's AI-assistant section.
 
 ## 8. Test & launch

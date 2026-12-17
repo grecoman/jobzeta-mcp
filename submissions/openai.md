@@ -5,9 +5,9 @@
 
 **Who:** an organization owner or a member with the Apps Management Write role. First complete individual or business verification in the Platform's organization settings. The listing shows the verified name, so Avaronik LLC needs business verification.
 
-## Blocker: widget upsell
+## Widget
 
-The job cards' main action is **Tailor & apply · Pro**, which links to a paid Jobzeta feature, with a "Stand out…" nudge under the first card. There is no direct Apply button. The guidelines don't allow ads, upsells or checkout links inside a plugin, and they don't allow the ChatGPT version to be worse than what users get elsewhere. Before submitting, either restore a direct **Apply** button (`apply_url`) and remove the Pro button and nudge from the MCP widget, or expect a rejection. Text results already include `apply_url`.
+Each job card has **Details** (an inline preview through `get_job`) and **Apply**, which opens the job's public Jobzeta page; that page links to the employer's posting. The view has no paid features, ads or checkout links. Text results also include the employer's `apply_url`.
 
 ## The package
 
@@ -48,7 +48,7 @@ Before building the release ZIP, replace `demo_recording_url` (currently a TODO)
 5. **Review details:**
    - The test cases come from the ZIP.
    - **Reviewer access:** "No account or credentials are needed. All tools work without sign-in."
-   - **Iframes:** none. The widget makes no network requests; it loads logos only from `img.logo.dev` and `www.google.com` (favicon fallback). Its `openExternal` destinations are jobzeta.com and employer apply links.
+   - **Iframes:** none. The widget makes no network requests; it loads logos only from `img.logo.dev` and `www.google.com` (favicon fallback). Its only `openExternal` destination is jobzeta.com job pages.
    - **Release notes** come from the ZIP.
 6. **Submit for review** and complete the attestations. You'll get an email with a Case ID. Only one review can be open per plugin.
 7. **Publish.** Once approved, open the version and choose **Publish plugin**. Codex can take up to 6 hours to show it.
