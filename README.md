@@ -243,7 +243,7 @@ npx @modelcontextprotocol/inspector --cli https://jobzeta.com/api/mcp --transpor
 
 ## Privacy and limits
 
-Jobzeta logs the tool name, the names (not the values) of the arguments, the number of results and the duration of each call. It doesn't store search terms, profile text or email addresses from tool calls, and it uses IP addresses only briefly, in memory, for rate limits. Each address can make 60 calls a minute and 1,000 a day. Read the full [privacy policy](https://jobzeta.com/privacy) and [terms](https://jobzeta.com/terms).
+Jobzeta logs each call's tool name, its search terms and filters (job title, company, location, remote, pay and experience filters, and the id of a job looked up), the number of results, the duration, the AI app's name, and the country, region and language reported by Jobzeta's network provider. To group one person's calls, it also stores a daily code: a keyed one-way hash of the IP address and the date, which can't be turned back into the address. It never stores profile text sent to `match_jobs` (only its length), email addresses from `create_alert`, or IP addresses, which it uses only briefly, in memory, for rate limits. Logs are kept for up to 400 days. Each address can make 60 calls a minute and 1,000 a day. Read the full [privacy policy](https://jobzeta.com/privacy) and [terms](https://jobzeta.com/terms).
 
 ## Support
 

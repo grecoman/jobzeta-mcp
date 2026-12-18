@@ -73,7 +73,7 @@ No authentication (`none`).
 - **Whose API:** Jobzeta's own. The server queries Jobzeta's database of postings that Jobzeta collects from employers' public career sites and applicant tracking systems.
 - **Personal health data:** No.
 - **Sponsored content:** No.
-- **Data collected:** tool name, argument names (not values), result count and duration per call. IP addresses are used briefly in memory for rate limits. Profile text sent to `match_jobs` is used only for that ranking and isn't stored. `create_alert` stores a keyed hash of the email address for 24 hours to prevent repeat sends. All of this is in the privacy policy's AI-assistant section.
+- **Data collected:** per call, the tool name, search terms and filters (title, company, location, remote, pay and experience filters, job id), result count, duration, AI app name, and the country/region/language the network edge reports, plus a daily keyed one-way hash of IP + date to group one caller's calls. Kept up to 400 days, used to see which jobs people look for and which we lack. IP addresses are used briefly in memory for rate limits and never stored. Profile text sent to `match_jobs` is used only for that ranking and isn't stored (only its length is logged). `create_alert` stores a keyed hash of the email address for 24 hours to prevent repeat sends. All of this is in the privacy policy's AI-assistant section.
 
 ## 8. Test & launch
 
