@@ -137,16 +137,16 @@ Use the Jobzeta custom connector or [MCP Inspector](../README.md#check-the-serve
 ## 23. Discover the inline view and check text fallback
 
 - Send `initialize` with empty capabilities, then `tools/list` and `resources/list`. Repeat with `capabilities.extensions["io.modelcontextprotocol/ui"].mimeTypes` set to `["text/html;profile=mcp-app"]`.
-- Both runs advertise resources. The job lookup tools reference the same `ui://jobzeta/search-results-v2.html` resource. `create_alert` has no view. Read the URI with `resources/read` and verify the HTML and empty `connectDomains`. An unknown URI returns `-32002`.
+- Both runs advertise resources. The job lookup tools reference the same `ui://jobzeta/search-results-v4.html` resource. `create_alert` has no view. Read the URI with `resources/read` and verify the HTML and empty `connectDomains`. An unknown URI returns `-32002`.
 - Run case 2 in a text-only client. Verify both text blocks and the structured result as usual.
 
 ## 24. Search and page inside the widget
 
-- Use the widget preview in the Jobzeta app repo (`scripts/mcp-widget-preview.ts`) and replay the search. Check the title, country, remote and seniority chips during loading. With reduced motion enabled the placeholders stay still.
+- Use the widget preview in the Jobzeta app repo (`scripts/mcp-widget-preview.ts`) and replay the search. Check that the heading names the title and the line under it shows country, remote and seniority during loading. With reduced motion enabled the hills and placeholders stay still.
 - After the results arrive, check the grouped location count, posted pay and labelled estimate. Toggle dark mode and 320px width. All controls should remain usable without horizontal scrolling.
-- Select **Show more**. The host receives `search_jobs` with the same arguments and the cursor. The fourth fixture joins the original three and the paging control disappears. Select **Email alerts** and verify a follow-up message appears below the frame without sending email.
+- Select **Show more**. The host receives `search_jobs` with the same arguments and the cursor. The fourth fixture joins the original three and the paging control disappears. Select **Get new jobs by email** and verify the tagged `/job-alerts` link appears below the frame.
 
 ## 25. Preview a job and handle a fast response
 
-- In the preview, select a job title. Check that `get_job` opens an inline detail card with a plain-text excerpt. **Details** opens the same inline detail card, and **Apply** should report the tagged Jobzeta job link. No paid feature or Pro label appears. **Back to jobs** restores the list.
+- In the preview, select a job title. Check that `get_job` opens the job inline with a plain-text excerpt. **Details** opens the same view, and **Apply** should report the tagged Jobzeta job link. No paid feature or Pro label appears. **Back to jobs** restores the list.
 - In a test host, send a `ui/notifications/tool-result` before any input. Send the input afterward and verify the cards remain. Repeat with the error from case 8 and check that the widget shows the error text and stops loading.

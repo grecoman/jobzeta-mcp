@@ -10,7 +10,7 @@
       "name": "jobzeta",
       "source": "./",
       "description": "Search open jobs from employers' own career sites, read full postings and get apply links.",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "category": "productivity",
       "tags": ["jobs", "job-search", "careers"]
     }

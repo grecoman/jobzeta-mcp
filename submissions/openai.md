@@ -30,7 +30,7 @@ Listing values (all in `plugin.json`):
 | capabilities | Read | |
 | developerName | Avaronik LLC | must match the verified identity |
 | starter prompts | 3, each ≤128 characters | |
-| brandColor / brandColorDark | #18A35A (3.3:1 on white, 4.9:1 on #212121) | ≥2:1 |
+| brandColor / brandColorDark | #0B7442 (5.8:1 on white) / #34C77B (7.4:1 on #212121) | ≥2:1 |
 | website / support / privacy / terms | jobzeta.com, jobzeta.com/help, /privacy, /terms | |
 | countries | `[]` (no restriction) | |
 | review cases | 5 positive, 3 negative | exactly |
@@ -48,7 +48,7 @@ Before building the release ZIP, replace `demo_recording_url` (currently a TODO)
 5. **Review details:**
    - The test cases come from the ZIP.
    - **Reviewer access:** "No account or credentials are needed. All tools work without sign-in."
-   - **Iframes:** none. The widget makes no network requests; it loads logos only from `img.logo.dev` and `www.google.com` (favicon fallback). Its only `openExternal` destination is jobzeta.com job pages.
+   - **Iframes:** none. The widget makes no network requests; it loads logos only from `img.logo.dev` and `www.google.com` (favicon fallback). Its links go to jobzeta.com (job pages and the job alerts page) and, for the logo credit, logo.dev.
    - **Release notes** come from the ZIP.
 6. **Submit for review** and complete the attestations. You'll get an email with a Case ID. Only one review can be open per plugin.
 7. **Publish.** Once approved, open the version and choose **Publish plugin**. Codex can take up to 6 hours to show it.

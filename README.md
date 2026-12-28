@@ -11,7 +11,7 @@ Jobzeta Job Search is a hosted [Model Context Protocol](https://modelcontextprot
 | Authentication | None |
 | Protocol versions | `2026-07-28`, `2025-11-25`, `2025-06-18`, `2025-03-26` |
 | Registry name | `com.jobzeta/jobzeta` |
-| Inline UI | MCP Apps (`ui://jobzeta/search-results-v3.html`), plus ChatGPT's `openai/outputTemplate` |
+| Inline UI | MCP Apps (`ui://jobzeta/search-results-v4.html`), plus ChatGPT's `openai/outputTemplate` |
 
 This repository holds the client configs, plugin packages and directory listings. The server itself runs at jobzeta.com.
 
@@ -167,7 +167,7 @@ Save as `.continue/mcpServers/jobzeta.yaml`:
 
 ```yaml
 name: Jobzeta Job Search
-version: 1.3.0
+version: 1.4.0
 schema: v1
 mcpServers:
   - name: jobzeta

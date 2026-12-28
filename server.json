@@ -3,7 +3,7 @@
   "name": "com.jobzeta/jobzeta",
   "title": "Jobzeta Job Search",
   "description": "Search open jobs from employers' own career sites, read postings and get apply links.",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "websiteUrl": "https://jobzeta.com",
   "repository": {
     "url": "https://github.com/grecoman/jobzeta-mcp",
